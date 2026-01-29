@@ -38,14 +38,13 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
           y: Math.random() * canvas.height,
           speed: Math.random() * 4 + 1,
           length: Math.random() * 30 + 10,
-          opacity: Math.random() * 0.5 + 0.2,
+          opacity: Math.random() * 0.4 + 0.1,
         });
       }
     };
 
     const animate = () => {
-      // Dark blue, semi-transparent background for a trailing effect
-      ctx.fillStyle = 'rgba(10, 25, 47, 0.2)';
+      ctx.fillStyle = 'rgba(10, 25, 47, 0.25)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.lineWidth = 1.5;
@@ -60,9 +59,9 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
         }
 
         const gradient = ctx.createLinearGradient(p.x, p.y - p.length, p.x, p.y);
-        gradient.addColorStop(0, `hsla(210, 100%, 80%, 0)`);
-        gradient.addColorStop(0.7, `hsla(210, 100%, 60%, ${p.opacity})`);
-        gradient.addColorStop(1, `hsla(210, 100%, 70%, ${p.opacity * 1.5})`);
+        gradient.addColorStop(0, `hsla(210, 100%, 70%, 0)`);
+        gradient.addColorStop(0.7, `hsla(210, 100%, 55%, ${p.opacity})`);
+        gradient.addColorStop(1, `hsla(210, 100%, 65%, ${p.opacity * 1.2})`);
 
         ctx.strokeStyle = gradient;
 
@@ -76,9 +75,8 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
     };
     
     resizeCanvas();
-    // Set initial background
     if(ctx) {
-        ctx.fillStyle = '#0a192f'; // solid dark blue
+        ctx.fillStyle = '#0a192f';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
     animate();

@@ -38,13 +38,14 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
           y: Math.random() * canvas.height,
           speed: Math.random() * 4 + 1,
           length: Math.random() * 30 + 10,
-          opacity: Math.random() * 0.4 + 0.1,
+          opacity: Math.random() * 0.5 + 0.1,
         });
       }
     };
 
     const animate = () => {
-      ctx.fillStyle = 'rgba(10, 25, 47, 0.25)';
+      // hsla(222, 47%, 8%, 0.25)
+      ctx.fillStyle = 'rgba(12, 16, 28, 0.25)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.lineWidth = 1.5;
@@ -59,9 +60,9 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
         }
 
         const gradient = ctx.createLinearGradient(p.x, p.y - p.length, p.x, p.y);
-        gradient.addColorStop(0, `hsla(210, 100%, 70%, 0)`);
-        gradient.addColorStop(0.7, `hsla(210, 100%, 55%, ${p.opacity})`);
-        gradient.addColorStop(1, `hsla(210, 100%, 65%, ${p.opacity * 1.2})`);
+        gradient.addColorStop(0, `hsla(210, 80%, 40%, 0)`);
+        gradient.addColorStop(0.7, `hsla(210, 80%, 30%, ${p.opacity})`);
+        gradient.addColorStop(1, `hsla(210, 80%, 35%, ${p.opacity * 1.2})`);
 
         ctx.strokeStyle = gradient;
 
@@ -76,7 +77,8 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
     
     resizeCanvas();
     if(ctx) {
-        ctx.fillStyle = '#0a192f';
+        // hsla(222, 47%, 8%)
+        ctx.fillStyle = '#0c101c';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
     animate();

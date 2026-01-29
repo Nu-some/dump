@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 type Particle = {
   x: number;
   y: number;
-  radius: number;
-  vx: number;
-  vy: number;
+  speed: number;
+  length: number;
+  opacity: number;
 };
 
 const ParticlesBackground = ({ className }: { className?: string }) => {
@@ -31,51 +31,56 @@ const ParticlesBackground = ({ className }: { className?: string }) => {
 
     const createParticles = () => {
       particles = [];
-      const particleCount = Math.floor(canvas.width / 100) * Math.floor(canvas.height / 100) * .3;
+      const particleCount = Math.floor(canvas.width / 15);
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          radius: Math.random() * 1.5 + 1,
-          vx: (Math.random() - 0.5) * 0.5,
-          vy: (Math.random() - 0.5) * 0.5,
+          speed: Math.random() * 4 + 1,
+          length: Math.random() * 30 + 10,
+          opacity: Math.random() * 0.5 + 0.2,
         });
       }
     };
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Dark blue, semi-transparent background for a trailing effect
+      ctx.fillStyle = 'rgba(10, 25, 47, 0.2)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.lineWidth = 1.5;
 
       particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
+        p.y += p.speed;
 
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        if (p.y > canvas.height) {
+          p.y = 0 - p.length;
+          p.x = Math.random() * canvas.width;
+          p.speed = Math.random() * 4 + 1;
+        }
+
+        const gradient = ctx.createLinearGradient(p.x, p.y - p.length, p.x, p.y);
+        gradient.addColorStop(0, `hsla(210, 100%, 80%, 0)`);
+        gradient.addColorStop(0.7, `hsla(210, 100%, 60%, ${p.opacity})`);
+        gradient.addColorStop(1, `hsla(210, 100%, 70%, ${p.opacity * 1.5})`);
+
+        ctx.strokeStyle = gradient;
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'hsl(201 71% 53% / 0.5)';
-        ctx.fill();
+        ctx.moveTo(p.x, p.y - p.length);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
       });
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `hsl(201 71% 53% / ${1 - dist / 150})`;
-            ctx.stroke();
-          }
-        }
-      }
 
       animationFrameId = requestAnimationFrame(animate);
     };
     
     resizeCanvas();
+    // Set initial background
+    if(ctx) {
+        ctx.fillStyle = '#0a192f'; // solid dark blue
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
     animate();
 
     window.addEventListener('resize', resizeCanvas);
